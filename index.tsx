@@ -111,6 +111,8 @@ export default definePlugin({
                     && !voiceState.channelId
                     && settings.store.leaveWhenUserLeaves
                 ) {
+                    // reset the sentinel so rejoining the same channel triggers a new join
+                    followedUserInfo!.lastChannelId = UserStore.getCurrentUser().id;
                     voiceChannelAction.selectVoiceChannel(null);
                 }
             });
