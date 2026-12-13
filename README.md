@@ -11,6 +11,7 @@ It is a minimal adaptation of the Equicord plugin [`FollowVoiceUser`](https://gi
 | "Follow User" menu entry | Friends only | **Any user** |
 | Friend check in `VOICE_STATE_UPDATES` | Yes (`RelationshipStore.getFriendIDs()`) | **Removed** |
 | Alternative friend verification | — | None added |
+| Rejoining the same channel after the user leaves and returns | Not re-joined (stale sentinel bug) | **Fixed** |
 | Everything else | Same | Same |
 
 No friendship check is performed anywhere, and none was introduced to replace the removed one. Only the self-check (you cannot follow yourself) is kept.
